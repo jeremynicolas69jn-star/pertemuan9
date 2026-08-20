@@ -1,0 +1,17 @@
+services:
+  web:
+     # panggil docker file yang dibuat
+    build: .
+
+
+    image: belajar-dasar:latest
+    container_name: belajar-dasar-container
+   
+    # atur portnya
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      - Apache_RUN_USER=www-data
+      - Apache_RUN_GROUP=www-data
